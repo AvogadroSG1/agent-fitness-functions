@@ -52,6 +52,26 @@ _Avoid_: calling local-http "insecure mode" or mtls "production mode" — the mo
 A Validation Request flagged `dry_run` because the proposal is speculative — an agent's pre-write Edit that may never land, or a `doctor` probe for a file that never existed. The verdict is computed and returned exactly as for a real check; it simply never persists into the repository's outstanding-violation state. The commit-path hooks are deliberately *not* dry runs.
 _Avoid_: treating dry run as an enforcement mode — it changes persistence, never the verdict.
 
+**Participant**:
+A C# class, interface, or record that takes part in an **Interaction graph**. Structs, enums, and delegates are not participants.
+_Avoid_: type, entity, component, node.
+
+**Interaction graph**:
+A repository's **Participants**, joined by the **Usages** and **Data exchanges** between them. A namespace is an attribute of a participant, never an entity of its own; projects and solutions are not entities either.
+_Avoid_: architecture document, CALM node.
+
+**Usage**:
+A static, compiler-established reference from one **Participant** to another.
+_Avoid_: runtime call, dependency-injection binding.
+
+**Data exchange**:
+The **Participants** that cross a **Usage** as parameters or return values.
+_Avoid_: data flow, runtime data flow.
+
+**Interaction rule**:
+A statement of which **Usages** and **Data exchanges** an **Interaction graph** may contain; it may select **Participants** by namespace. Distinct from a **Fitness Function**, which is detectable at the file boundary.
+_Avoid_: fitness function, CALM pattern.
+
 **Naming rule**:
 Always spell the product out — `agent-fitness-functions`. No abbreviations. Env vars use the derived prefix `AGENT_FITNESS_FUNCTIONS_*`; bin helpers use the full name (`agent-fitness-functions-serve`, `agent-fitness-functions-test`). Descriptive over short.
 
@@ -246,3 +266,5 @@ The `client validate` path now resolves project-local namespaces with `--project
 *Revised with Assistance from Claude Code (claude-opus-5[1m]) · 2026-09-06 · listen-mode and dry-run vocabulary, ADR-0010 local trust model*
 
 *Authored By Peter O'Connor with Assistance from Codex (gpt-6) · 2026-09-06 · Repository validation history vocabulary*
+
+*Revised with Assistance from Claude Code (claude-fable-5-2) · 2026-11-29 · C# Interaction graph vocabulary*
