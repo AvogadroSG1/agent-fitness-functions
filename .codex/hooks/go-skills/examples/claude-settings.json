@@ -1,0 +1,40 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /PATH/TO/go-skills/hooks/go_skills_hook.py --harness claude",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /PATH/TO/go-skills/hooks/go_skills_hook.py --harness claude",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read|Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /PATH/TO/go-skills/hooks/go_skills_hook.py --harness claude",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

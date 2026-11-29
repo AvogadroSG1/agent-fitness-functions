@@ -1,0 +1,41 @@
+{
+  "description": "go-skills progressive-disclosure trigger and usage logging hooks",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /PATH/TO/go-skills/hooks/go_skills_hook.py --harness codex",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /PATH/TO/go-skills/hooks/go_skills_hook.py --harness codex",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /PATH/TO/go-skills/hooks/go_skills_hook.py --harness codex",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

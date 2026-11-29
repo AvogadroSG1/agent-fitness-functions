@@ -1,6 +1,7 @@
 dependencies:
   apm:
     - /Users/avogadro/peter_code/ai_support/skills/DevOps/git/git-pushing
+    - AvogadroSG1/go-skills
   mcp: []
 targets:
   - codex
